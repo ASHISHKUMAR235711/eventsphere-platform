@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eventsphere-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-eventsphere}
+      POSTGRES_USER: ${POSTGRES_USER:-eventsphere}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eventsphere_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - eventsphere_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eventsphere} -d ${POSTGRES_DB:-eventsphere}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: eventsphere-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - eventsphere_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  eventsphere_pgdata:
+  eventsphere_redisdata:

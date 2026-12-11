@@ -1,0 +1,16 @@
+# Environment & Secrets
+.env
+
+# Backend
+backend/target/
+backend/.mvn/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS & IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
