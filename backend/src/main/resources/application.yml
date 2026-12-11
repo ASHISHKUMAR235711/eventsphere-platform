@@ -1,0 +1,67 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: eventsphere-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/eventsphere}
+    username: ${POSTGRES_USER:eventsphere}
+    password: ${POSTGRES_PASSWORD:eventsphere_dev_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+
+eventsphere:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:Y2hhbmdlLXRoaXMtaW4tcHJvZHVjdGlvbi10by1hLTI1Ni1iaXQtc2VjcmV0LWtleS1mb3ItZXZlbnRzcGhlcmU=}
+      access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+      refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+      remember-me-refresh-expiration-ms: ${JWT_REMEMBER_ME_REFRESH_EXPIRATION_MS:2592000000}
+    cookie:
+      secure: ${COOKIE_SECURE:false}
+      same-site: Lax
+    session:
+      inactivity-minutes: ${SESSION_INACTIVITY_MINUTES:15}
+      absolute-hours: ${SESSION_ABSOLUTE_HOURS:8}
+      max-requests: ${SESSION_MAX_REQUESTS:500}
+    lockout:
+      max-failed-attempts: 5
+      lock-duration-minutes: 15
+  reservation:
+    ttl-seconds: 300
+    max-extension-seconds: 120
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
